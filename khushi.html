@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Khushi ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 2s ease;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: #ff4d6d;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e63956;
+        }
+
+        .hearts span {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-800px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Khushi ❤️</h1>
+    <p>
+        From the moment you came into my life,  
+        every day started feeling special.  
+        You are my smile, my peace, my happiness.
+        <br><br>
+        This Valentine’s Day, I just want to ask…
+    </p>
+    <h2>Will you be my Valentine? 💍🌹</h2>
+    <button onclick="yesClicked()">YES 💖</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+    function yesClicked() {
+        alert("Yayyy! 💕 I promise to always love you, Khushi ❤️");
+        for (let i = 0; i < 30; i++) {
+            let heart = document.createElement("span");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.top = "100vh";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.getElementById("hearts").appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    }
+</script>
+
+</body>
+</html>
